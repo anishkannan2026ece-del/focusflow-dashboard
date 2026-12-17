@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FocusFlow is a beautiful study dashboard with a focus timer and daily goals.">
+  <title>FocusFlow — Your calm study space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="dashboard">
+    <nav class="navbar">
+      <a class="brand" href="#" aria-label="FocusFlow home"><span class="brand-mark">✦</span> focusflow</a>
+      <div class="nav-right">
+        <span class="live-dot"></span><span class="today-label">YOUR PERSONAL STUDY SPACE</span>
+        <button id="themeToggle" class="icon-button" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="overline" id="greeting">A FRESH START</p>
+        <h1>Make room for<br><span>great things.</span></h1>
+        <p class="hero-copy">Small steps. Clear mind. Big progress.</p>
+      </div>
+      <div class="date-chip"><span id="weekday"></span><strong id="fullDate"></strong></div>
+    </header>
+
+    <section class="main-grid">
+      <article class="panel timer-panel">
+        <div class="panel-top">
+          <div><p class="eyebrow">THE FOCUS ROOM</p><h2>Deep work session</h2></div>
+          <span class="status-pill"><span></span> READY WHEN YOU ARE</span>
+        </div>
+        <div class="mode-tabs" role="group" aria-label="Timer mode">
+          <button class="mode active" data-minutes="25" data-mode="Focus">Focus</button>
+          <button class="mode" data-minutes="5" data-mode="Short break">Short break</button>
+          <button class="mode" data-minutes="15" data-mode="Long break">Long break</button>
+        </div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="ring-track" cx="130" cy="130" r="112"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="130" cy="130" r="112"></circle>
+          </svg>
+          <div class="timer-center">
+            <span id="timerMode">FOCUS TIME</span>
+            <strong id="timerDisplay">25:00</strong>
+            <small id="timerHint">One thing at a time.</small>
+          </div>
+        </div>
+        <div class="timer-actions">
+          <button id="startButton" class="primary-button">▶ Start focus</button>
+          <button id="resetButton" class="secondary-button" aria-label="Reset timer">↺</button>
+        </div>
+        <p class="session-note">Your next breakthrough starts with one focused minute.</p>
+      </article>
+
+      <div class="side-column">
+        <article class="panel goal-panel">
+          <div class="panel-top">
+            <div><p class="eyebrow">TODAY'S WINS</p><h2>Daily goals</h2></div>
+            <span class="goal-count" id="goalCount">0/0</span>
+          </div>
+          <div class="goal-progress"><div id="goalProgressFill"></div></div>
+          <form id="goalForm" class="goal-form">
+            <input id="goalInput" type="text" maxlength="70" placeholder="Add a small goal..." aria-label="New daily goal" required>
+            <button type="submit" aria-label="Add goal">+</button>
+          </form>
+          <ul id="goalList" class="goal-list"></ul>
+          <p id="goalEmpty" class="empty-message">Your goals will show up here.</p>
+        </article>
+
+        <article class="quote-card">
+          <div class="quote-symbol">“</div>
+          <p id="quoteText">You don't have to see the whole staircase, just take the first step.</p>
+          <div class="quote-bottom"><span>— A NOTE TO YOURSELF</span><button id="newQuote" aria-label="Show another quote">↻</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bottom-strip">
+      <div class="mini-icon">✧</div>
+      <div><strong>Protect your focus.</strong><span>Close the extra tabs. Take a breath. Begin again.</span></div>
+      <div class="bottom-decoration">YOU'VE GOT THIS <b>✦</b></div>
+    </section>
+    <footer>DESIGNED FOR YOUR NEXT BIG IDEA <span>·</span> FOCUSFLOW</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

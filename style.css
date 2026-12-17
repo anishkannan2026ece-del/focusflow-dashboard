@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+:root{--bg:#f5f4f0;--panel:#fffefa;--ink:#222b27;--muted:#8b938c;--line:#eceee8;--green:#477b63;--green-dark:#315d49;--mint:#eaf1e9;--lav:#eeebf7;--shadow:0 22px 65px rgba(39,54,44,.07)}
+body.dark{--bg:#171e1b;--panel:#222c27;--ink:#eff5ef;--muted:#a2afa5;--line:#354139;--green:#8fc3a2;--green-dark:#b4d9bf;--mint:#304238;--lav:#383448;--shadow:0 22px 65px rgba(0,0,0,.18)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;transition:background .25s,color .25s}
+.ambient{position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1}
+.ambient-one{width:420px;height:420px;background:#dce9dc;opacity:.42;top:-220px;right:-90px}
+.ambient-two{width:330px;height:330px;background:#e9e3f3;opacity:.4;bottom:-180px;left:-100px}
+.dashboard{width:min(1120px,calc(100% - 44px));margin:auto}
+.navbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{text-decoration:none;color:var(--ink);font:800 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.8px}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:7px;border-radius:10px;background:var(--green);color:white;font-size:17px}
+.nav-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1.6px}
+.live-dot,.status-pill span{width:7px;height:7px;border-radius:50%;background:#75a982;display:inline-block;box-shadow:0 0 0 4px #75a98220}
+.icon-button{border:1px solid var(--line);background:var(--panel);color:var(--ink);width:37px;height:37px;border-radius:12px;font-size:19px;cursor:pointer;margin-left:12px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:54px 0 36px}
+.overline,.eyebrow{font-size:9px;letter-spacing:2px;font-weight:700;color:var(--green);margin:0 0 12px}
+h1,h2,p{margin-top:0}
+h1{font:800 clamp(38px,6vw,62px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-3px;margin-bottom:13px}
+h1 span{color:var(--green);font-style:italic}
+.hero-copy{color:var(--muted);font-size:14px;margin:0}
+.date-chip{padding:13px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:right;box-shadow:var(--shadow)}
+.date-chip span,.date-chip strong{display:block}
+.date-chip span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.date-chip strong{font:700 14px 'Plus Jakarta Sans',sans-serif}
+.main-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.timer-panel{padding:27px 30px 23px;min-height:570px;display:flex;flex-direction:column;align-items:center}
+.panel-top{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.eyebrow{margin-bottom:7px}
+h2{font:700 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.6px;margin:0}
+.status-pill{font-size:8px;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);padding:8px 10px;border-radius:30px;white-space:nowrap}
+.status-pill span{width:6px;height:6px;margin-right:5px}
+.mode-tabs{display:flex;gap:5px;padding:5px;background:var(--bg);border-radius:12px;margin:29px auto 10px}
+.mode{border:0;background:transparent;color:var(--muted);padding:9px 15px;border-radius:9px;font-size:11px;cursor:pointer}
+.mode.active{background:var(--panel);color:var(--green);font-weight:700;box-shadow:0 2px 9px #18251a12}
+.timer-wrap{width:260px;height:260px;position:relative;margin:12px auto}
+.timer-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke-width:7}
+.ring-track{stroke:var(--line)}
+.ring-progress{stroke:var(--green);stroke-linecap:round;stroke-dasharray:703.7;stroke-dashoffset:0;transition:stroke-dashoffset .4s linear}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-center span{font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.timer-center strong{font:700 54px 'Plus Jakarta Sans',sans-serif;letter-spacing:-3px;margin:5px 0}
+.timer-center small{color:var(--muted);font-size:11px}
+.timer-actions{display:flex;gap:10px;margin-top:4px}
+.primary-button,.secondary-button{border:0;border-radius:12px;cursor:pointer;font-weight:700;transition:transform .2s,filter .2s}
+.primary-button{background:var(--green);color:white;padding:14px 27px;min-width:155px}
+.primary-button:hover{filter:brightness(.94);transform:translateY(-2px)}
+.secondary-button{width:48px;background:var(--mint);color:var(--green);font-size:21px}
+.session-note{color:var(--muted);font-size:11px;margin:20px 0 0;text-align:center}
+.side-column{display:flex;flex-direction:column;gap:18px}
+.goal-panel{padding:25px 25px 18px;flex:1;min-height:330px}
+.goal-count{color:var(--green);font:700 13px 'Plus Jakarta Sans',sans-serif;background:var(--mint);padding:7px 10px;border-radius:9px}
+.goal-progress{height:5px;background:var(--line);border-radius:9px;margin:20px 0;overflow:hidden}
+.goal-progress div{height:100%;width:0;background:var(--green);border-radius:9px;transition:width .25s}
+.goal-form{display:flex;gap:8px;margin-bottom:12px}
+.goal-form input{min-width:0;flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;font-size:11px}
+.goal-form input:focus{border-color:var(--green)}
+.goal-form button{width:39px;border:0;border-radius:10px;background:var(--green);color:white;font-size:22px;cursor:pointer}
+.goal-list{list-style:none;padding:0;margin:0}
+.goal-item{display:flex;align-items:center;gap:10px;padding:10px 1px;border-top:1px solid var(--line)}
+.goal-item input{accent-color:var(--green);width:16px;height:16px;cursor:pointer}
+.goal-item span{flex:1;font-size:12px;overflow-wrap:anywhere}
+.goal-item.done span{text-decoration:line-through;color:var(--muted)}
+.remove-goal{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px}
+.empty-message{font-size:11px;color:var(--muted);text-align:center;padding:10px 0}
+.quote-card{background:var(--lav);border-radius:22px;padding:22px 25px 18px;min-height:205px;display:flex;flex-direction:column}
+.quote-symbol{font:800 48px Georgia;color:#8d83b1;height:42px}
+.quote-card p{font:600 16px/1.55 'Plus Jakarta Sans',sans-serif;letter-spacing:-.3px;margin:3px 0 18px;max-width:340px}
+.quote-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:8px;letter-spacing:1.5px;font-weight:700}
+.quote-bottom button{border:0;background:transparent;color:var(--green);font-size:20px;cursor:pointer}
+.bottom-strip{margin-top:18px;padding:17px 21px;border:1px solid var(--line);border-radius:17px;background:var(--panel);display:flex;align-items:center;gap:13px}
+.mini-icon{width:35px;height:35px;display:grid;place-items:center;background:var(--mint);border-radius:11px;color:var(--green);font-size:19px}
+.bottom-strip div:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.bottom-strip strong{font-size:12px}
+.bottom-strip span{font-size:10px;color:var(--muted)}
+.bottom-decoration{margin-left:auto;color:var(--muted);font-size:8px;letter-spacing:1.5px}
+.bottom-decoration b{color:var(--green);font-size:13px;margin-left:5px}
+footer{text-align:center;padding:22px 0 30px;color:var(--muted);font-size:8px;letter-spacing:2px}
+footer span{padding:0 6px;color:var(--green)}
+@media(max-width:760px){.main-grid{grid-template-columns:1fr}.timer-panel{min-height:540px}.side-column{display:grid;grid-template-columns:1fr 1fr}.goal-panel{min-height:330px}.quote-card{min-height:260px}}
+@media(max-width:540px){.dashboard{width:min(100% - 28px,440px)}.navbar{height:68px}.today-label{display:none}.hero{padding:38px 0 25px;align-items:flex-start;gap:12px;flex-direction:column}.date-chip{display:flex;gap:8px;align-items:center;text-align:left;padding:9px 12px}.date-chip span{margin:0}.timer-panel{padding:22px 14px;min-height:520px}.panel-top{flex-direction:column}.status-pill{align-self:flex-start}.mode{padding:9px 11px}.timer-wrap{width:235px;height:235px}.side-column{display:flex}.goal-panel{min-height:0}.quote-card{min-height:190px}.bottom-decoration{display:none}.bottom-strip{align-items:flex-start}.bottom-strip span{line-height:1.5}}
